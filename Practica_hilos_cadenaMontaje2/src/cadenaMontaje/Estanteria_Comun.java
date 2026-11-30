@@ -39,7 +39,7 @@ public class Estanteria_Comun {
 		while (!estadoEstanteria) {
 			System.out.println("Soy en empaquetador "+productoEmpaquetador+" y y me quedo dormido");
 			try {
-				wait();
+				wait(); //el wait siempre va en la clases comun
 
 			} catch (InterruptedException e) {
 				e.getMessage();
