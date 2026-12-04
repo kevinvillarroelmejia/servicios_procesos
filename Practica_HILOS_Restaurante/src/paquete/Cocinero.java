@@ -8,8 +8,9 @@ public class Cocinero implements Runnable {
 	//importante inicializarlo y ponerle static para que todos compartan la misma estanteria
 	private static ArmarioComun armario=new ArmarioComun();
 	
-	public Cocinero(String comidaEspecialidad) {
+	public Cocinero(String comidaEspecialidad, ArmarioComun armario) {
 		this.comidaEspecialidad=comidaEspecialidad;
+		this.armario=armario;
 	}
 	
 	@Override

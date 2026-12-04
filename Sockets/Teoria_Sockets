@@ -1,0 +1,21 @@
+
+
+Uitilizan TCP y UDP
+
+TCP garantiza la conexion
+UDP no garantiza la conexion
+
+Programas independientes
+
+Puertos --> por donde escuchan los programas
+
+El socket que actua de servidor no tiene que saber que ip pero si tiene que saber el puerto que por el que escucha
+
+El cliente necesita la ip:puerto
+
+Siempre es lo mismo zota caballo rey
+
+
+Si necesitas varios clientes, haces varias conexiones
+
+El servidor tiene que estar arrancado
