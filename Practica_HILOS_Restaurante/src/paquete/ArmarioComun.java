@@ -50,12 +50,12 @@ public class ArmarioComun {
 				}
 				listarLista();
 			}
+			notifyAll(); //para despertar los demas hilos
 		}
-		notifyAll(); //para despertar los demas hilos
 	}
 	
 	
-	public  void repartir() {
+	public void repartir() {
 		while(listaVacia()) {
 			try {
 				wait();
