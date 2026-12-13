@@ -1,0 +1,75 @@
+MIS FALLOS TÍPICOS EN PSP (productor-consumidor y semáforos)
+=============================================================
+
+1. CAMBIAR EL ESTADO A MANO
+   Fallo:   hayHueco = false;   después de poner una sola cosa
+   Arreglo: preguntar al array:  hayHueco = hayEspacio();
+   (Se nota en que solo se usa la posición 0)
+
+2. CONDICIÓN DEL WAIT AL REVÉS
+   Fallo:   el repartidor duerme mientras hay hueco
+   Arreglo: leer "ME DUERMO MIENTRAS..."
+            pone:   while (!hayHueco)
+            quita:  while (!hayComida() && quedanRepartos())
+   (Dilo en voz alta antes de seguir)
+
+3. CONDICIÓN DEL RUN QUE MIRA "AHORA" Y NO "EN TOTAL"
+   Fallo:   while (!hayComida())  o  quedanRepartos() mirando el array
+   Arreglo: contador:  return repartidas < 30;
+   (Al empezar el armario está vacío y los hilos se van)
+
+4. BREAK OLVIDADO O MAL PUESTO
+   Fallo:   fuera del if (solo mira la posición 0), no está (se lleva todo)
+            o está antes de borrar (nunca borra)
+   Arreglo: dentro del if, lo ÚLTIMO:  borrar -> apuntar -> break
+   (Buscar, hacer, salir)
+
+5. BORRAR FUERA DEL IF
+   Fallo:   armario[i] = "X";  suelto dentro del for
+   Arreglo: solo dentro del if que ha encontrado lo suyo
+   (Si no, tiras comida)
+
+6. CONTADOR QUE NUNCA SUBE
+   Fallo:   while (totalCocinadas < 15)  sin totalCocinadas++
+   Arreglo: sumar justo después de hacer la acción
+   (Todo contador de un while necesita su ++)
+
+7. CÓDIGO DESPUÉS DE while (true)
+   Fallo:   syso debajo del bucle: no compila (unreachable code)
+   Arreglo: bucle con condición, o meter el syso dentro
+
+8. FALTA synchronized
+   Fallo:   wait() o notifyAll() sin synchronized -> IllegalMonitorStateException
+   Arreglo: public synchronized void ...
+
+9. ERRORES QUE NO SE VEN
+   Fallo:   e.getStackTrace();   o   e.getMessage();   (no imprimen nada)
+   Arreglo: e.printStackTrace();
+
+10. RECORRER UNA POSICIÓN DE MÁS
+    Fallo:   i <= armario.length
+    Arreglo: i < armario.length
+
+
+11. EL INFORME NO SALE PORQUE EL HILO NO TERMINA
+    Fallo:   while (true) y el informe puesto al final del run() o esperando a que acabe
+    Arreglo: en el main, despues de executor.shutdown():
+             try {
+                 executor.awaitTermination(15, TimeUnit.SECONDS);
+             } catch (InterruptedException e) {
+                 e.printStackTrace();
+             }
+             System.out.println(r1.getRepartosTotal());
+    (El tiempo tiene que ser mayor de lo que tarda el trabajo)
+
+
+ANTES DE EJECUTAR, 5 PREGUNTAS
+------------------------------
+[ ] ¿Cada while con wait dice cuándo me duermo?
+[ ] ¿El estado sale del array o de un contador, no de un true/false a mano?
+[ ] ¿Cada break está dentro de su if?
+[ ] ¿Cada contador sube?
+[ ] ¿Cómo sale cada hilo de su run()?
+
+
+TRUCO: E-C-B-C  ->  Estado, Condición, Break, Contador
