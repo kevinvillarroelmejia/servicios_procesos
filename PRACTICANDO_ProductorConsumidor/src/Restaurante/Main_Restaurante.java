@@ -17,6 +17,9 @@ public class Main_Restaurante {
 		Repartidor r3=new Repartidor(armario);
 		Repartidor r4=new Repartidor(armario);
 
+		Thread prioridad=new Thread(r1);
+		prioridad.setPriority(Thread.MAX_PRIORITY);
+		
 		ExecutorService executor=Executors.newFixedThreadPool(6);
 		
 		executor.submit(cocienroP);

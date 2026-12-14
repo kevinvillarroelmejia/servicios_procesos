@@ -73,3 +73,41 @@ ANTES DE EJECUTAR, 5 PREGUNTAS
 
 
 TRUCO: E-C-B-C  ->  Estado, Condición, Break, Contador
+
+
+CHULETA: NOMBRE Y NÚMERO DEL HILO
+---------------------------------
+CON extends Thread:
+    getName()
+
+CON implements Runnable (vale en cualquier clase: Armario, Cocinero...):
+    Thread.currentThread().getName()
+    Da el hilo que está ejecutando esa línea
+
+Con ExecutorService sale:  pool-1-thread-3
+
+SOLO EL NÚMERO (solo con ExecutorService):
+    String numero = Thread.currentThread().getName().split("-")[3];
+
+NÚMERO ELEGIDO POR MÍ (1, 2, 3...):
+    pasarlo por el constructor:  new Repartidor(armario, 1)
+
+
+CHULETA: PRIORIDAD DE UN HILO
+-----------------------------
+CON extends Thread (como UT2_2_3_PrioridadHilos):
+    En el constructor:   setPriority(Thread.MAX_PRIORITY);
+    En el main:          hilo.start();
+
+CON implements Runnable:
+    Thread hilo = new Thread(new Repartidor(armario));
+    hilo.setPriority(Thread.MAX_PRIORITY);
+    hilo.start();
+
+Valores:  Thread.MIN_PRIORITY (1)  NORM_PRIORITY (5)  MAX_PRIORITY (10)
+
+OJO:
+  - Lanzarlo con start(), NO con executor.submit() (se pierde la prioridad)
+  - La prioridad es solo una sugerencia, no garantiza el orden
+  - Prioridad de HILO no es prioridad de PRODUCTO: "hamburguesas primero"
+    se hace con el orden de los dos for, no con setPriority
