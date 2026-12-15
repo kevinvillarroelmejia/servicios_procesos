@@ -30,7 +30,7 @@ public class MainExamen {
 		prioDixie.setPriority(Thread.MIN_PRIORITY);
 		
 		
-		ExecutorService executor=Executors.newFixedThreadPool(2); //CAMBIAR A 6 CUANDO TEGAMOS RATONES
+		ExecutorService executor=Executors.newFixedThreadPool(6); //CAMBIAR A 6 CUANDO TEGAMOS RATONES
 		
 		executor.submit(dis1);
 		executor.submit(dis2);
